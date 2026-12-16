@@ -10,6 +10,7 @@ import com.example.listactivity.databinding.ActivityListBinding
 class ListActivity : AppCompatActivity() {
 
     private val listOfFlowers = ArrayList<String>()
+    private val listOfFlowerImages = ArrayList<Int>()
     private lateinit var binding: ActivityListBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,13 +28,36 @@ class ListActivity : AppCompatActivity() {
 
         initFlowerList()
 
-        val flowerAdapter = FlowerNameAdapter(context = this, flowerNames = listOfFlowers)
+        val flowerAdapter = FlowerNameAdapter(
+            context = this,
+            flowerNames = listOfFlowers,
+            flowerImages = listOfFlowerImages
+        )
         binding.flowerList.adapter = flowerAdapter
     }
 
     private fun initFlowerList() {
-        listOfFlowers.add("Rose")
-        listOfFlowers.add("Tulip")
-        listOfFlowers.add("Daisy")
+        val entries = listOf(
+            "Rose" to R.drawable.rose,
+            "Tulip" to R.drawable.tulip,
+            "Daisy" to R.drawable.daisy,
+            "Garden Rose" to R.drawable.rose,
+            "Spring Tulip" to R.drawable.tulip,
+            "Wild Daisy" to R.drawable.daisy,
+            "Red Rose" to R.drawable.rose,
+            "Dutch Tulip" to R.drawable.tulip,
+            "Meadow Daisy" to R.drawable.daisy,
+            "Pink Rose" to R.drawable.rose,
+            "Yellow Tulip" to R.drawable.tulip,
+            "Sun Daisy" to R.drawable.daisy
+        )
+
+        listOfFlowers.clear()
+        listOfFlowerImages.clear()
+
+        for ((name, imageRes) in entries) {
+            listOfFlowers.add(name)
+            listOfFlowerImages.add(imageRes)
+        }
     }
 }
