@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "Laboratory-08-DataPersistence"
 include(":app")
- 
