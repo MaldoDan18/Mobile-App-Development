@@ -1,7 +1,6 @@
 package com.example.listactivity
 
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -28,12 +27,8 @@ class ListActivity : AppCompatActivity() {
 
         initFlowerList()
 
-        val adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_expandable_list_item_1,
-            listOfFlowers
-        )
-        binding.flowerList.adapter = adapter
+        val flowerAdapter = FlowerNameAdapter(context = this, flowerNames = listOfFlowers)
+        binding.flowerList.adapter = flowerAdapter
     }
 
     private fun initFlowerList() {

@@ -1,0 +1,59 @@
+package com.example.listactivity
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import androidx.core.content.ContextCompat
+import com.example.listactivity.databinding.FlowerListItemBinding
+
+class FlowerNameAdapter : BaseAdapter {
+
+    lateinit var context: Context
+    lateinit var flowerNames: ArrayList<String>
+
+    constructor(context: Context, flowerNames: ArrayList<String>) : super() {
+        this.context = context
+        this.flowerNames = flowerNames
+    }
+
+    override fun getCount(): Int {
+        return flowerNames.size
+    }
+
+    override fun getItem(position: Int): Any {
+        return flowerNames[position]
+    }
+
+    override fun getItemId(position: Int): Long {
+        return position.toLong()
+    }
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View? {
+        val binding: FlowerListItemBinding
+        val itemView = if (convertView == null) {
+            binding = FlowerListItemBinding.inflate(
+                LayoutInflater.from(context),
+                parent,
+                false
+            )
+            binding.root.tag = binding
+            binding.root
+        } else {
+            binding = convertView.tag as FlowerListItemBinding
+            convertView
+        }
+
+        binding.flowerName.text = getItem(position).toString()
+
+        val colorRes = if (position % 2 == 1) {
+            android.R.color.holo_blue_light
+        } else {
+            android.R.color.holo_green_light
+        }
+        binding.flowerName.setBackgroundColor(ContextCompat.getColor(context, colorRes))
+
+        return itemView
+    }
+}
