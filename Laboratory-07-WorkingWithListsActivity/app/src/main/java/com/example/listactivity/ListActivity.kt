@@ -41,15 +41,18 @@ class ListActivity : AppCompatActivity() {
             "Rose" to R.drawable.rose,
             "Tulip" to R.drawable.tulip,
             "Daisy" to R.drawable.daisy,
-            "Garden Rose" to R.drawable.rose,
-            "Spring Tulip" to R.drawable.tulip,
-            "Wild Daisy" to R.drawable.daisy,
-            "Red Rose" to R.drawable.rose,
-            "Dutch Tulip" to R.drawable.tulip,
-            "Meadow Daisy" to R.drawable.daisy,
-            "Pink Rose" to R.drawable.rose,
-            "Yellow Tulip" to R.drawable.tulip,
-            "Sun Daisy" to R.drawable.daisy
+            "Garden Rose" to R.drawable.gardenrose,
+            "Spring Tulip" to R.drawable.springtulip,
+            "Wild Daisy" to R.drawable.wilddaisy,
+            "Red Rose" to R.drawable.redrose,
+            "Dutch Tulip" to R.drawable.dutchtulip,
+            "Meadow Daisy" to R.drawable.meadowdaisy,
+            "Pink Rose" to R.drawable.pinkrose,
+            "Yellow Tulip" to R.drawable.ytulip,
+            "Sun Daisy" to R.drawable.sundaisy,
+            "Lavender" to R.drawable.lavender,
+            "Cempasuchil" to R.drawable.cempasuchil,
+            "Sunflower" to R.drawable.sunflower
         )
 
         listOfFlowers.clear()

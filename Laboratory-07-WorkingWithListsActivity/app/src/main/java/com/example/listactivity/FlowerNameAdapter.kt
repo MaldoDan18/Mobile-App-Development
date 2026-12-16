@@ -1,6 +1,7 @@
 package com.example.listactivity
 
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -54,12 +55,12 @@ class FlowerNameAdapter : BaseAdapter {
         binding.flowerName.text = getItem(position).toString()
         binding.flowerImage.setImageResource(flowerImages[position])
 
-        val colorRes = if (position % 2 == 1) {
-            android.R.color.holo_blue_light
+        val rowColor = if (position % 2 == 1) {
+            Color.parseColor("#D4EA9E")
         } else {
-            android.R.color.holo_green_light
+            ContextCompat.getColor(context, android.R.color.holo_green_light)
         }
-        binding.root.setBackgroundColor(ContextCompat.getColor(context, colorRes))
+        binding.root.setBackgroundColor(rowColor)
 
         return itemView
     }
